@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FufelkaBrowser - All-in-one QA Browser for Testing</title>
+  <meta name="description" content="FufelkaBrowser is an open-source QA browser tool for Linux with mobile emulation, network logging, API mocking, and more.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1>FufelkaBrowser</h1>
+    <p class="tagline">All-in-one QA Browser for Testing</p>
+    <span class="header-badge">Open Source / Linux</span>
+  </header>
+
+  <!-- Downloads -->
+  <section class="downloads-section">
+    <div class="container">
+      <h2 class="section-title">Download</h2>
+
+      <div id="error-banner" class="error-banner"></div>
+
+      <div class="channels">
+        <!-- Stable Channel -->
+        <div class="channel-card" id="channel-stable">
+          <div class="channel-header">
+            <span class="channel-name">Stable</span>
+            <span class="badge badge-stable">Stable</span>
+          </div>
+          <div id="stable-content">
+            <p class="loading-text">Loading release info...</p>
+          </div>
+        </div>
+
+        <!-- Development Channel -->
+        <div class="channel-card" id="channel-dev">
+          <div class="channel-header">
+            <span class="channel-name">Development</span>
+            <span class="badge badge-dev">Dev</span>
+          </div>
+          <div id="dev-content">
+            <p class="loading-text">Loading release info...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">Features</h2>
+      <div class="features-grid">
+
+        <div class="feature-item">
+          <h3>Multiple Browser Windows</h3>
+          <p>Open several browser instances simultaneously with independent mobile device emulation per window.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>HTTP / WebSocket / Console Logging</h3>
+          <p>Full network traffic inspection including HTTP requests, WebSocket frames, and browser console output in real time.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>API Response Mocking</h3>
+          <p>Intercept and replace API responses on the fly for QA scenarios without modifying the backend.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Network Throttling &amp; Page Pause</h3>
+          <p>Simulate slow networks (3G, offline) and pause page execution to test edge cases and loading states.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Device Profiles</h3>
+          <p>Built-in presets for iPhone, Galaxy, iPad, Desktop and custom resolutions with proper user-agent strings.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Jira &amp; Telegram Integration</h3>
+          <p>Create Jira tickets and send Telegram messages directly from the browser with attached screenshots.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Grafana &amp; Admin Panel</h3>
+          <p>Quick access to Grafana dashboards with environment switching and a built-in admin panel.</p>
+        </div>
+
+        <div class="feature-item">
+          <h3>Test Recorder</h3>
+          <p>Record user interactions and export them as automated test scripts.</p>
+          <span class="feature-tag">Coming Soon</span>
+        </div>
+
+        <div class="feature-item">
+          <h3>Selector Inspector</h3>
+          <p>Inspect and copy CSS/XPath selectors for test automation directly from the page.</p>
+          <span class="feature-tag">Coming Soon</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- System Requirements -->
+  <section class="requirements-section">
+    <div class="container">
+      <h2 class="section-title">System Requirements</h2>
+      <ul class="requirements-list">
+        <li><span class="req-label">OS</span> Linux (x86_64)</li>
+        <li><span class="req-label">Runtime</span> Qt 6 / WebEngine</li>
+        <li><span class="req-label">Format</span> .tar.gz archive</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener">GitHub Releases</a>
+        <span class="footer-separator">|</span>
+        <a href="https://github.com/DXVSI/fufelka-releases/issues" target="_blank" rel="noopener">Report Issue</a>
+        <span class="footer-separator">|</span>
+        <a href="#" id="donate-link">Support the Project</a>
+      </div>
+      <p class="footer-copy">FufelkaBrowser is open-source software.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var API_URL = 'https://api.github.com/repos/DXVSI/fufelka-releases/releases';
+      var STABLE_PREFIX = 'stable-';
+      var DEV_PREFIX = 'development-';
+
+      function formatDate(dateStr) {
+        var d = new Date(dateStr);
+        var months = [
+          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ];
+        return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+      }
+
+      function findTarGzAsset(release) {
+        if (!release.assets || release.assets.length === 0) return null;
+        for (var i = 0; i < release.assets.length; i++) {
+          if (release.assets[i].name.endsWith('.tar.gz')) {
+            return release.assets[i];
+          }
+        }
+        return null;
+      }
+
+      function renderChannel(containerId, release, type) {
+        var container = document.getElementById(containerId);
+        if (!release) {
+          container.innerHTML = '<p class="no-release">No releases available yet.</p>';
+          return;
+        }
+
+        var asset = findTarGzAsset(release);
+        var version = release.tag_name || '';
+        var date = release.published_at ? formatDate(release.published_at) : 'Unknown date';
+        var body = release.body || '';
+        var btnClass = type === 'stable' ? 'download-btn-stable' : 'download-btn-dev';
+
+        var html = '';
+
+        html += '<div class="channel-meta">';
+        html += '<span>Version: <strong>' + escapeHtml(version) + '</strong></span>';
+        html += '<span>Released: ' + escapeHtml(date) + '</span>';
+        html += '</div>';
+
+        if (asset) {
+          html += '<a class="download-btn ' + btnClass + '" href="' + escapeHtml(asset.browser_download_url) + '">';
+          html += 'Download .tar.gz';
+          html += '</a>';
+        } else {
+          html += '<span class="download-btn download-btn-disabled">No .tar.gz asset found</span>';
+        }
+
+        if (body) {
+          html += '<div class="changelog">';
+          html += '<div class="changelog-title">Changelog</div>';
+          html += '<div class="changelog-body">' + escapeHtml(body) + '</div>';
+          html += '</div>';
+        }
+
+        container.innerHTML = html;
+      }
+
+      function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(text));
+        return div.innerHTML;
+      }
+
+      function showError(msg) {
+        var banner = document.getElementById('error-banner');
+        banner.textContent = msg;
+        banner.style.display = 'block';
+      }
+
+      function fetchReleases() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', API_URL, true);
+        xhr.setRequestHeader('Accept', 'application/vnd.github.v3+json');
+
+        xhr.onload = function () {
+          if (xhr.status === 200) {
+            var releases;
+            try {
+              releases = JSON.parse(xhr.responseText);
+            } catch (e) {
+              showError('Failed to parse release data.');
+              renderChannel('stable-content', null, 'stable');
+              renderChannel('dev-content', null, 'dev');
+              return;
+            }
+
+            var latestStable = null;
+            var latestDev = null;
+
+            for (var i = 0; i < releases.length; i++) {
+              var r = releases[i];
+              var tag = r.tag_name || '';
+
+              if (!latestStable && tag.indexOf(STABLE_PREFIX) === 0) {
+                latestStable = r;
+              }
+              if (!latestDev && tag.indexOf(DEV_PREFIX) === 0) {
+                latestDev = r;
+              }
+              if (latestStable && latestDev) break;
+            }
+
+            renderChannel('stable-content', latestStable, 'stable');
+            renderChannel('dev-content', latestDev, 'dev');
+          } else if (xhr.status === 403) {
+            showError('GitHub API rate limit reached. Please try again in a few minutes.');
+            renderChannel('stable-content', null, 'stable');
+            renderChannel('dev-content', null, 'dev');
+          } else {
+            showError('Failed to fetch releases (HTTP ' + xhr.status + ').');
+            renderChannel('stable-content', null, 'stable');
+            renderChannel('dev-content', null, 'dev');
+          }
+        };
+
+        xhr.onerror = function () {
+          showError('Network error. Could not reach GitHub API.');
+          renderChannel('stable-content', null, 'stable');
+          renderChannel('dev-content', null, 'dev');
+        };
+
+        xhr.send();
+      }
+
+      fetchReleases();
+    })();
+  </script>
+
+</body>
+</html>
