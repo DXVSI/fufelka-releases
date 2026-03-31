@@ -3,202 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FufelkaBrowser - All-in-one QA Browser for Testing</title>
-  <meta name="description" content="FufelkaBrowser is an open-source QA browser tool for Linux with mobile emulation, network logging, API mocking, and more.">
+  <title>FufelkaBrowser -- The QA Browser</title>
+  <meta name="description" content="FufelkaBrowser is a free cross-platform QA browser for testing web applications. Mobile emulation, network logging, API mocking, throttling, and more.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <h1>FufelkaBrowser</h1>
-    <p class="tagline">All-in-one QA Browser for Testing</p>
-    <span class="header-badge">Open Source / Linux</span>
-  </header>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">&#9670;</span>
+        FufelkaBrowser
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
 
-  <!-- Downloads -->
-  <section class="downloads-section">
-    <div class="container">
-      <h2 class="section-title">Download</h2>
-
-      <div id="error-banner" class="error-banner"></div>
-
-      <div class="channels">
-        <!-- Stable Channel -->
-        <div class="channel-card" id="channel-stable">
-          <div class="channel-header">
-            <span class="channel-name">Stable</span>
-            <span class="badge badge-stable">Stable</span>
-          </div>
-          <div id="stable-content">
-            <p class="loading-text">Loading release info...</p>
-          </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Free cross-platform QA tool</div>
+      <h1 class="hero-title">
+        The browser built<br>for <span class="hero-accent">QA testing</span>
+      </h1>
+      <p class="hero-subtitle">
+        Multiple independent sessions. Device emulation. Network inspection.<br>
+        API mocking. Everything a QA engineer needs in one window.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download</a>
+        <a href="#features" class="btn btn-ghost">See features</a>
+      </div>
+      <div class="hero-platforms">
+        <div class="platform-chip">
+          <span class="platform-icon">&#9881;</span> Linux
         </div>
-
-        <!-- Development Channel -->
-        <div class="channel-card" id="channel-dev">
-          <div class="channel-header">
-            <span class="channel-name">Development</span>
-            <span class="badge badge-dev">Dev</span>
-          </div>
-          <div id="dev-content">
-            <p class="loading-text">Loading release info...</p>
-          </div>
+        <div class="platform-chip">
+          <span class="platform-icon">&#11200;</span> Windows
+        </div>
+        <div class="platform-chip">
+          <span class="platform-icon">&#9775;</span> macOS
         </div>
       </div>
     </div>
   </section>
 
   <!-- Features -->
-  <section class="features-section">
+  <section class="features" id="features">
     <div class="container">
-      <h2 class="section-title">Features</h2>
+      <div class="section-header">
+        <div class="section-label">Capabilities</div>
+        <h2 class="section-title">Built for real-world QA workflows</h2>
+        <p class="section-desc">Every feature designed to save time and catch bugs faster.</p>
+      </div>
+
       <div class="features-grid">
 
-        <div class="feature-item">
-          <h3>Multiple Browser Windows</h3>
-          <p>Open several browser instances simultaneously with independent mobile device emulation per window.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9638;</div>
+          <h3>Independent Sessions</h3>
+          <p>Open multiple browser windows, each with its own cookies, storage, and device profile. Test multi-user flows simultaneously.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>HTTP / WebSocket / Console Logging</h3>
-          <p>Full network traffic inspection including HTTP requests, WebSocket frames, and browser console output in real time.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9783;</div>
+          <h3>Device Emulation</h3>
+          <p>Switch between iPhone, Galaxy, iPad, and Desktop profiles instantly. Custom resolutions and User-Agent strings included.</p>
         </div>
 
-        <div class="feature-item">
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9672;</div>
+          <h3>Network Inspector</h3>
+          <p>Full HTTP, WebSocket, and console log capture. Filter, search, and inspect every request and response in real time.</p>
+        </div>
+
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#10070;</div>
           <h3>API Response Mocking</h3>
-          <p>Intercept and replace API responses on the fly for QA scenarios without modifying the backend.</p>
+          <p>Intercept any API call and replace its response on the fly. Test error states, edge cases, and loading scenarios without touching the backend.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>Network Throttling &amp; Page Pause</h3>
-          <p>Simulate slow networks (3G, offline) and pause page execution to test edge cases and loading states.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9881;</div>
+          <h3>Network Throttling</h3>
+          <p>Simulate 3G, slow connections, or full offline mode. See exactly how your application behaves under poor network conditions.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>Device Profiles</h3>
-          <p>Built-in presets for iPhone, Galaxy, iPad, Desktop and custom resolutions with proper user-agent strings.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9646;</div>
+          <h3>Page Pause</h3>
+          <p>Freeze JavaScript execution instantly. Inspect transient UI states, tooltips, dropdowns, and animations that normally disappear.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>Jira &amp; Telegram Integration</h3>
-          <p>Create Jira tickets and send Telegram messages directly from the browser with attached screenshots.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9741;</div>
+          <h3>Bug Tracker Integration</h3>
+          <p>File bugs directly from the browser with auto-attached screenshots. Configurable for your team's preferred tracking system.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>Grafana &amp; Admin Panel</h3>
-          <p>Quick access to Grafana dashboards with environment switching and a built-in admin panel.</p>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9788;</div>
+          <h3>Server Management</h3>
+          <p>Add and switch between your test environments in one click. Manage staging, development, and production URLs from a single panel.</p>
         </div>
 
-        <div class="feature-item">
-          <h3>Test Recorder</h3>
-          <p>Record user interactions and export them as automated test scripts.</p>
-          <span class="feature-tag">Coming Soon</span>
-        </div>
-
-        <div class="feature-item">
-          <h3>Selector Inspector</h3>
-          <p>Inspect and copy CSS/XPath selectors for test automation directly from the page.</p>
-          <span class="feature-tag">Coming Soon</span>
+        <div class="feature-card" data-animate>
+          <div class="feature-icon">&#9790;</div>
+          <h3>Dark Theme</h3>
+          <p>Purpose-built dark interface optimized for extended testing sessions. Reduced eye strain during long QA cycles.</p>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- System Requirements -->
-  <section class="requirements-section">
+  <!-- Coming Soon -->
+  <section class="coming-soon">
     <div class="container">
-      <h2 class="section-title">System Requirements</h2>
-      <ul class="requirements-list">
-        <li><span class="req-label">OS</span> Linux (x86_64)</li>
-        <li><span class="req-label">Runtime</span> Qt 6 / WebEngine</li>
-        <li><span class="req-label">Format</span> .tar.gz archive</li>
-      </ul>
+      <div class="section-header">
+        <div class="section-label">Roadmap</div>
+        <h2 class="section-title">Coming soon</h2>
+      </div>
+      <div class="coming-grid">
+        <div class="coming-card" data-animate>
+          <div class="coming-badge">In Development</div>
+          <h3>Test Recorder</h3>
+          <p>Record user interactions and export them directly as Playwright or Cypress test scripts. Point, click, get tests.</p>
+        </div>
+        <div class="coming-card" data-animate>
+          <div class="coming-badge">In Development</div>
+          <h3>QA Selector Inspector</h3>
+          <p>Hover any element and copy its optimal test selector. CSS, XPath, data-testid -- always the most stable selector available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="download" id="download">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Get started</div>
+        <h2 class="section-title">Download FufelkaBrowser</h2>
+        <p class="section-desc">Choose your release channel. Stable for production QA, Development for the latest features.</p>
+      </div>
+
+      <div id="error-banner" class="error-banner"></div>
+
+      <div class="download-channels">
+        <!-- Stable -->
+        <div class="channel-card channel-stable" id="channel-stable">
+          <div class="channel-accent"></div>
+          <div class="channel-inner">
+            <div class="channel-top">
+              <div class="channel-badge channel-badge-stable">Stable</div>
+              <span class="channel-label">Recommended</span>
+            </div>
+            <h3 class="channel-title">Stable Release</h3>
+            <p class="channel-desc">Tested and verified. Best for daily QA work.</p>
+            <div id="stable-content">
+              <div class="channel-loading">
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Development -->
+        <div class="channel-card channel-dev" id="channel-dev">
+          <div class="channel-accent"></div>
+          <div class="channel-inner">
+            <div class="channel-top">
+              <div class="channel-badge channel-badge-dev">Development</div>
+              <span class="channel-label">Latest features</span>
+            </div>
+            <h3 class="channel-title">Development Build</h3>
+            <p class="channel-desc">Newest features, may contain rough edges.</p>
+            <div id="dev-content">
+              <div class="channel-loading">
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+                <span class="loading-dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener">GitHub Releases</a>
-        <span class="footer-separator">|</span>
-        <a href="https://github.com/DXVSI/fufelka-releases/issues" target="_blank" rel="noopener">Report Issue</a>
-        <span class="footer-separator">|</span>
-        <a href="#" id="donate-link">Support the Project</a>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">&#9670; FufelkaBrowser</span>
+          <p>Free QA browser for testing web applications.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener">GitHub Releases</a>
+          <a href="https://github.com/DXVSI/fufelka-releases/issues" target="_blank" rel="noopener">Report an Issue</a>
+          <a href="#download">Download</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="https://github.com/DXVSI/fufelka-releases/issues" target="_blank" rel="noopener">Bug Reports</a>
+          <a href="#" class="donate-link">Donate</a>
+        </div>
       </div>
-      <p class="footer-copy">FufelkaBrowser is open-source software.</p>
+      <div class="footer-bottom">
+        <span>FufelkaBrowser. Free and open for everyone.</span>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      /* ---- GitHub Release Fetcher ---- */
       var API_URL = 'https://api.github.com/repos/DXVSI/fufelka-releases/releases';
       var STABLE_PREFIX = 'stable-';
       var DEV_PREFIX = 'development-';
 
+      var PLATFORM_MAP = {
+        'tar.gz': { label: 'Linux', ext: '.tar.gz', icon: '\u2699' },
+        'zip':    { label: 'Windows', ext: '.zip', icon: '\u2BC0' },
+        'dmg':    { label: 'macOS', ext: '.dmg', icon: '\u2631' }
+      };
+
+      function escapeHtml(text) {
+        var el = document.createElement('span');
+        el.appendChild(document.createTextNode(text));
+        return el.innerHTML;
+      }
+
       function formatDate(dateStr) {
         var d = new Date(dateStr);
-        var months = [
-          'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-          'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-        ];
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
       }
 
-      function findTarGzAsset(release) {
-        if (!release.assets || release.assets.length === 0) return null;
-        for (var i = 0; i < release.assets.length; i++) {
-          if (release.assets[i].name.endsWith('.tar.gz')) {
-            return release.assets[i];
-          }
-        }
+      function classifyAsset(asset) {
+        var name = asset.name.toLowerCase();
+        if (name.endsWith('.tar.gz')) return 'tar.gz';
+        if (name.endsWith('.zip')) return 'zip';
+        if (name.endsWith('.dmg')) return 'dmg';
         return null;
       }
 
       function renderChannel(containerId, release, type) {
         var container = document.getElementById(containerId);
         if (!release) {
-          container.innerHTML = '<p class="no-release">No releases available yet.</p>';
+          container.innerHTML = '<p class="no-release">No releases available yet. Check back soon.</p>';
           return;
         }
 
-        var asset = findTarGzAsset(release);
         var version = release.tag_name || '';
-        var date = release.published_at ? formatDate(release.published_at) : 'Unknown date';
+        var date = release.published_at ? formatDate(release.published_at) : '';
         var body = release.body || '';
-        var btnClass = type === 'stable' ? 'download-btn-stable' : 'download-btn-dev';
+        var assets = release.assets || [];
+        var btnClass = type === 'stable' ? 'dl-btn-stable' : 'dl-btn-dev';
 
         var html = '';
 
         html += '<div class="channel-meta">';
-        html += '<span>Version: <strong>' + escapeHtml(version) + '</strong></span>';
-        html += '<span>Released: ' + escapeHtml(date) + '</span>';
+        html += '<div class="meta-item"><span class="meta-label">Version</span><span class="meta-value">' + escapeHtml(version) + '</span></div>';
+        if (date) {
+          html += '<div class="meta-item"><span class="meta-label">Released</span><span class="meta-value">' + escapeHtml(date) + '</span></div>';
+        }
         html += '</div>';
 
-        if (asset) {
-          html += '<a class="download-btn ' + btnClass + '" href="' + escapeHtml(asset.browser_download_url) + '">';
-          html += 'Download .tar.gz';
-          html += '</a>';
-        } else {
-          html += '<span class="download-btn download-btn-disabled">No .tar.gz asset found</span>';
+        /* Platform download buttons */
+        var platformHtml = '';
+        var foundAny = false;
+        for (var i = 0; i < assets.length; i++) {
+          var kind = classifyAsset(assets[i]);
+          if (kind && PLATFORM_MAP[kind]) {
+            foundAny = true;
+            var info = PLATFORM_MAP[kind];
+            platformHtml += '<a class="dl-btn ' + btnClass + '" href="' + escapeHtml(assets[i].browser_download_url) + '" title="Download for ' + info.label + '">';
+            platformHtml += '<span class="dl-btn-icon">' + info.icon + '</span>';
+            platformHtml += '<span class="dl-btn-text"><span class="dl-btn-platform">' + info.label + '</span><span class="dl-btn-ext">' + info.ext + '</span></span>';
+            platformHtml += '</a>';
+          }
         }
 
+        if (foundAny) {
+          html += '<div class="dl-buttons">' + platformHtml + '</div>';
+        } else {
+          html += '<p class="no-release">No downloadable assets in this release.</p>';
+        }
+
+        /* Changelog */
         if (body) {
-          html += '<div class="changelog">';
-          html += '<div class="changelog-title">Changelog</div>';
+          html += '<details class="changelog">';
+          html += '<summary class="changelog-toggle">View changelog</summary>';
           html += '<div class="changelog-body">' + escapeHtml(body) + '</div>';
-          html += '</div>';
+          html += '</details>';
         }
 
         container.innerHTML = html;
-      }
-
-      function escapeHtml(text) {
-        var div = document.createElement('div');
-        div.appendChild(document.createTextNode(text));
-        return div.innerHTML;
       }
 
       function showError(msg) {
@@ -228,15 +340,9 @@
             var latestDev = null;
 
             for (var i = 0; i < releases.length; i++) {
-              var r = releases[i];
-              var tag = r.tag_name || '';
-
-              if (!latestStable && tag.indexOf(STABLE_PREFIX) === 0) {
-                latestStable = r;
-              }
-              if (!latestDev && tag.indexOf(DEV_PREFIX) === 0) {
-                latestDev = r;
-              }
+              var tag = releases[i].tag_name || '';
+              if (!latestStable && tag.indexOf(STABLE_PREFIX) === 0) latestStable = releases[i];
+              if (!latestDev && tag.indexOf(DEV_PREFIX) === 0) latestDev = releases[i];
               if (latestStable && latestDev) break;
             }
 
@@ -247,14 +353,14 @@
             renderChannel('stable-content', null, 'stable');
             renderChannel('dev-content', null, 'dev');
           } else {
-            showError('Failed to fetch releases (HTTP ' + xhr.status + ').');
+            showError('Could not load releases (HTTP ' + xhr.status + ').');
             renderChannel('stable-content', null, 'stable');
             renderChannel('dev-content', null, 'dev');
           }
         };
 
         xhr.onerror = function () {
-          showError('Network error. Could not reach GitHub API.');
+          showError('Network error. Could not reach GitHub.');
           renderChannel('stable-content', null, 'stable');
           renderChannel('dev-content', null, 'dev');
         };
@@ -263,6 +369,31 @@
       }
 
       fetchReleases();
+
+      /* ---- Scroll animations ---- */
+      var animatedEls = document.querySelectorAll('[data-animate]');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      animatedEls.forEach(function (el) {
+        observer.observe(el);
+      });
+
+      /* ---- Navbar scroll effect ---- */
+      var nav = document.querySelector('.nav');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 40) {
+          nav.classList.add('nav-scrolled');
+        } else {
+          nav.classList.remove('nav-scrolled');
+        }
+      });
     })();
   </script>
 
