@@ -1,0 +1,28 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">FufelkaBrowser icon</title>
+  <desc id="desc">Square app icon with stylized fox inside browser frame.</desc>
+  <defs>
+    <linearGradient id="foxGrad" x1="44" y1="36" x2="226" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB347"/>
+      <stop offset="0.55" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF5E3A"/>
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="136" y1="84" x2="220" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD67A"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#121826"/>
+  <rect x="20" y="20" width="216" height="216" rx="44" stroke="#263041" stroke-width="2"/>
+  <circle cx="62" cy="56" r="6" fill="#3A465A"/>
+  <circle cx="84" cy="56" r="6" fill="#3A465A"/>
+  <rect x="32" y="44" width="192" height="152" rx="28" stroke="#2D3748" stroke-width="10"/>
+  <path d="M84 175C113 118 168 92 208 81C198 120 177 157 148 180C124 200 95 212 60 216C69 201 76 188 84 175Z" fill="url(#foxGrad)"/>
+  <path d="M122 116L147 88L159 121L122 116Z" fill="#FFD98B" opacity="0.92"/>
+  <path d="M181 101L209 81L202 114L181 101Z" fill="#FFC56B" opacity="0.95"/>
+  <path d="M99 189C122 181 145 172 165 157C188 140 205 116 214 90C216 127 201 168 171 193C146 214 112 224 78 222C87 212 93 201 99 189Z" fill="#FFF2D8"/>
+  <path d="M149 165C161 150 177 139 196 133" stroke="#121826" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="176" cy="123" r="7" fill="#121826"/>
+  <path d="M84 176C108 171 124 182 135 197" stroke="#FFB15D" stroke-width="14" stroke-linecap="round"/>
+  <path d="M68 188C54 203 52 223 62 236C74 252 96 255 117 247" stroke="url(#sparkGrad)" stroke-width="18" stroke-linecap="round"/>
+</svg>
