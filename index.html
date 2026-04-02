@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -330,9 +330,9 @@
   </footer>
 
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       /* ---- Initialize Lucide icons ---- */
-      lucide.createIcons();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
 
       /* ---- GitHub Release Fetcher ---- */
       var API_URL = 'https://api.github.com/repos/DXVSI/fufelka-releases/releases';
