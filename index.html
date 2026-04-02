@@ -5,50 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FufelkaBrowser -- The QA Browser</title>
   <meta name="description" content="FufelkaBrowser is a free cross-platform QA browser for testing web applications. Mobile emulation, network logging, API mocking, throttling, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Dot pattern background -->
+  <div class="dot-pattern"></div>
 
   <!-- Navigation -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="#" class="nav-logo">
-        <span class="nav-logo-icon">&#9670;</span>
+        <div class="nav-logo-icon">
+          <i data-lucide="compass" class="nav-logo-svg"></i>
+        </div>
         FufelkaBrowser
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#download">Download</a>
-        <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/DXVSI/fufelka-releases" target="_blank" rel="noopener" class="nav-github">
+          <i data-lucide="github"></i>
+          GitHub
+        </a>
       </div>
     </div>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-glow"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-gradient-orb hero-orb-1"></div>
+    <div class="hero-gradient-orb hero-orb-2"></div>
     <div class="hero-content">
-      <div class="hero-badge">Free cross-platform QA tool</div>
+      <div class="hero-badge">
+        <i data-lucide="zap" class="hero-badge-icon"></i>
+        Free cross-platform QA tool
+      </div>
       <h1 class="hero-title">
         The browser built<br>for <span class="hero-accent">QA testing</span>
       </h1>
       <p class="hero-subtitle">
-        Multiple independent sessions. Device emulation. Network inspection.<br>
+        Multiple independent sessions. Device emulation. Network inspection.
         API mocking. Everything a QA engineer needs in one window.
       </p>
       <div class="hero-actions">
-        <a href="#download" class="btn btn-primary">Download</a>
-        <a href="#features" class="btn btn-ghost">See features</a>
+        <a href="#download" class="btn btn-primary">
+          <i data-lucide="download"></i>
+          Download now
+        </a>
+        <a href="#features" class="btn btn-ghost">
+          <i data-lucide="arrow-down"></i>
+          See features
+        </a>
       </div>
       <div class="hero-platforms">
         <div class="platform-chip">
-          <span class="platform-icon">&#9881;</span> Linux
+          <i data-lucide="monitor" class="platform-icon"></i>
+          Linux
         </div>
         <div class="platform-chip">
-          <span class="platform-icon">&#11200;</span> Windows
+          <i data-lucide="app-window" class="platform-icon"></i>
+          Windows
         </div>
         <div class="platform-chip">
-          <span class="platform-icon">&#9775;</span> macOS
+          <i data-lucide="laptop" class="platform-icon"></i>
+          macOS
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why FufelkaBrowser -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Why FufelkaBrowser</div>
+        <h2 class="section-title">Built different. Built for QA.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-animate>
+          <div class="why-icon-wrap why-icon-purple">
+            <i data-lucide="layers"></i>
+          </div>
+          <h3>All-in-one workspace</h3>
+          <p>Stop juggling browser extensions, proxy tools, and DevTools plugins. Every QA capability lives natively in one browser.</p>
+        </div>
+        <div class="why-card" data-animate>
+          <div class="why-icon-wrap why-icon-blue">
+            <i data-lucide="rocket"></i>
+          </div>
+          <h3>Zero configuration</h3>
+          <p>Download, open, test. No setup wizards, no config files, no dependency chains. Works out of the box on every platform.</p>
+        </div>
+        <div class="why-card" data-animate>
+          <div class="why-icon-wrap why-icon-green">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h3>Free forever</h3>
+          <p>No license keys, no usage limits, no telemetry. Built by QA engineers, for QA engineers.</p>
         </div>
       </div>
     </div>
@@ -66,55 +125,73 @@
       <div class="features-grid">
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9638;</div>
+          <div class="feature-icon-wrap feature-icon-purple">
+            <i data-lucide="app-window"></i>
+          </div>
           <h3>Independent Sessions</h3>
           <p>Open multiple browser windows, each with its own cookies, storage, and device profile. Test multi-user flows simultaneously.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9783;</div>
+          <div class="feature-icon-wrap feature-icon-blue">
+            <i data-lucide="smartphone"></i>
+          </div>
           <h3>Device Emulation</h3>
           <p>Switch between iPhone, Galaxy, iPad, and Desktop profiles instantly. Custom resolutions and User-Agent strings included.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9672;</div>
+          <div class="feature-icon-wrap feature-icon-cyan">
+            <i data-lucide="terminal"></i>
+          </div>
           <h3>Network Inspector</h3>
           <p>Full HTTP, WebSocket, and console log capture. Filter, search, and inspect every request and response in real time.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#10070;</div>
+          <div class="feature-icon-wrap feature-icon-orange">
+            <i data-lucide="shuffle"></i>
+          </div>
           <h3>API Response Mocking</h3>
           <p>Intercept any API call and replace its response on the fly. Test error states, edge cases, and loading scenarios without touching the backend.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9881;</div>
+          <div class="feature-icon-wrap feature-icon-red">
+            <i data-lucide="gauge"></i>
+          </div>
           <h3>Network Throttling</h3>
           <p>Simulate 3G, slow connections, or full offline mode. See exactly how your application behaves under poor network conditions.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9646;</div>
+          <div class="feature-icon-wrap feature-icon-yellow">
+            <i data-lucide="pause-circle"></i>
+          </div>
           <h3>Page Pause</h3>
           <p>Freeze JavaScript execution instantly. Inspect transient UI states, tooltips, dropdowns, and animations that normally disappear.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9741;</div>
+          <div class="feature-icon-wrap feature-icon-pink">
+            <i data-lucide="bug"></i>
+          </div>
           <h3>Bug Tracker Integration</h3>
           <p>File bugs directly from the browser with auto-attached screenshots. Configurable for your team's preferred tracking system.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9788;</div>
+          <div class="feature-icon-wrap feature-icon-teal">
+            <i data-lucide="server"></i>
+          </div>
           <h3>Server Management</h3>
           <p>Add and switch between your test environments in one click. Manage staging, development, and production URLs from a single panel.</p>
         </div>
 
         <div class="feature-card" data-animate>
-          <div class="feature-icon">&#9790;</div>
+          <div class="feature-icon-wrap feature-icon-indigo">
+            <i data-lucide="moon"></i>
+          </div>
           <h3>Dark Theme</h3>
           <p>Purpose-built dark interface optimized for extended testing sessions. Reduced eye strain during long QA cycles.</p>
         </div>
@@ -132,14 +209,28 @@
       </div>
       <div class="coming-grid">
         <div class="coming-card" data-animate>
-          <div class="coming-badge">In Development</div>
-          <h3>Test Recorder</h3>
-          <p>Record user interactions and export them directly as Playwright or Cypress test scripts. Point, click, get tests.</p>
+          <div class="coming-card-inner">
+            <div class="coming-top">
+              <div class="feature-icon-wrap feature-icon-purple coming-icon">
+                <i data-lucide="circle-dot"></i>
+              </div>
+              <div class="coming-badge">In Development</div>
+            </div>
+            <h3>Test Recorder</h3>
+            <p>Record user interactions and export them directly as Playwright or Cypress test scripts. Point, click, get tests.</p>
+          </div>
         </div>
         <div class="coming-card" data-animate>
-          <div class="coming-badge">In Development</div>
-          <h3>QA Selector Inspector</h3>
-          <p>Hover any element and copy its optimal test selector. CSS, XPath, data-testid -- always the most stable selector available.</p>
+          <div class="coming-card-inner">
+            <div class="coming-top">
+              <div class="feature-icon-wrap feature-icon-cyan coming-icon">
+                <i data-lucide="crosshair"></i>
+              </div>
+              <div class="coming-badge">In Development</div>
+            </div>
+            <h3>QA Selector Inspector</h3>
+            <p>Hover any element and copy its optimal test selector. CSS, XPath, data-testid -- always the most stable selector available.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -154,15 +245,21 @@
         <p class="section-desc">Choose your release channel. Stable for production QA, Development for the latest features.</p>
       </div>
 
-      <div id="error-banner" class="error-banner"></div>
+      <div id="error-banner" class="error-banner">
+        <i data-lucide="alert-triangle" class="error-icon"></i>
+        <span id="error-text"></span>
+      </div>
 
       <div class="download-channels">
         <!-- Stable -->
         <div class="channel-card channel-stable" id="channel-stable">
-          <div class="channel-accent"></div>
+          <div class="channel-glow channel-glow-stable"></div>
           <div class="channel-inner">
             <div class="channel-top">
-              <div class="channel-badge channel-badge-stable">Stable</div>
+              <div class="channel-badge channel-badge-stable">
+                <i data-lucide="shield-check" class="channel-badge-icon"></i>
+                Stable
+              </div>
               <span class="channel-label">Recommended</span>
             </div>
             <h3 class="channel-title">Stable Release</h3>
@@ -179,10 +276,13 @@
 
         <!-- Development -->
         <div class="channel-card channel-dev" id="channel-dev">
-          <div class="channel-accent"></div>
+          <div class="channel-glow channel-glow-dev"></div>
           <div class="channel-inner">
             <div class="channel-top">
-              <div class="channel-badge channel-badge-dev">Development</div>
+              <div class="channel-badge channel-badge-dev">
+                <i data-lucide="flask-conical" class="channel-badge-icon"></i>
+                Development
+              </div>
               <span class="channel-label">Latest features</span>
             </div>
             <h3 class="channel-title">Development Build</h3>
@@ -205,7 +305,10 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <span class="footer-logo">&#9670; FufelkaBrowser</span>
+          <div class="footer-logo">
+            <i data-lucide="compass" class="footer-logo-icon"></i>
+            FufelkaBrowser
+          </div>
           <p>Free QA browser for testing web applications.</p>
         </div>
         <div class="footer-col">
@@ -221,22 +324,25 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>FufelkaBrowser. Free and open for everyone.</span>
+        <span>FufelkaBrowser. Free for everyone.</span>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      /* ---- Initialize Lucide icons ---- */
+      lucide.createIcons();
+
       /* ---- GitHub Release Fetcher ---- */
       var API_URL = 'https://api.github.com/repos/DXVSI/fufelka-releases/releases';
       var STABLE_PREFIX = 'stable-';
       var DEV_PREFIX = 'development-';
 
       var PLATFORM_MAP = {
-        'tar.gz': { label: 'Linux', ext: '.tar.gz', icon: '\u2699' },
-        'zip':    { label: 'Windows', ext: '.zip', icon: '\u2BC0' },
-        'dmg':    { label: 'macOS', ext: '.dmg', icon: '\u2631' }
+        'tar.gz': { label: 'Linux', ext: '.tar.gz', lucideIcon: 'monitor' },
+        'zip':    { label: 'Windows', ext: '.zip', lucideIcon: 'app-window' },
+        'dmg':    { label: 'macOS', ext: '.dmg', lucideIcon: 'laptop' }
       };
 
       function escapeHtml(text) {
@@ -290,8 +396,9 @@
             foundAny = true;
             var info = PLATFORM_MAP[kind];
             platformHtml += '<a class="dl-btn ' + btnClass + '" href="' + escapeHtml(assets[i].browser_download_url) + '" title="Download for ' + info.label + '">';
-            platformHtml += '<span class="dl-btn-icon">' + info.icon + '</span>';
+            platformHtml += '<i data-lucide="' + info.lucideIcon + '" class="dl-btn-icon"></i>';
             platformHtml += '<span class="dl-btn-text"><span class="dl-btn-platform">' + info.label + '</span><span class="dl-btn-ext">' + info.ext + '</span></span>';
+            platformHtml += '<i data-lucide="download" class="dl-btn-arrow"></i>';
             platformHtml += '</a>';
           }
         }
@@ -305,18 +412,21 @@
         /* Changelog */
         if (body) {
           html += '<details class="changelog">';
-          html += '<summary class="changelog-toggle">View changelog</summary>';
+          html += '<summary class="changelog-toggle"><i data-lucide="file-text" class="changelog-icon"></i> View changelog</summary>';
           html += '<div class="changelog-body">' + escapeHtml(body) + '</div>';
           html += '</details>';
         }
 
         container.innerHTML = html;
+
+        /* Re-initialize Lucide for dynamically added icons */
+        lucide.createIcons();
       }
 
       function showError(msg) {
         var banner = document.getElementById('error-banner');
-        banner.textContent = msg;
-        banner.style.display = 'block';
+        document.getElementById('error-text').textContent = msg;
+        banner.style.display = 'flex';
       }
 
       function fetchReleases() {
