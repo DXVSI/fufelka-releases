@@ -774,6 +774,16 @@ a:hover {
   gap: 20px;
 }
 
+.download-single {
+  display: flex;
+  justify-content: center;
+}
+
+.download-single .channel-card {
+  width: 100%;
+  max-width: 560px;
+}
+
 .channel-card {
   position: relative;
   background: rgba(255, 255, 255, 0.02);
