@@ -350,9 +350,10 @@
 
       function classifyAsset(asset) {
         var name = asset.name.toLowerCase();
-        if (name.endsWith('.tar.gz')) return 'tar.gz';
-        if (name.endsWith('.zip')) return 'zip';
-        if (name.endsWith('.dmg')) return 'dmg';
+        if (name.includes('dsym')) return null;
+        if (name.includes('fedora') && name.endsWith('.tar.gz')) return 'tar.gz';
+        if (name.includes('windows') && name.endsWith('.zip')) return 'zip';
+        if (name.includes('macos') && name.endsWith('.dmg')) return 'dmg';
         return null;
       }
 
